@@ -13,6 +13,7 @@ import { Book } from '../interfaces/book.interface';
 export default class HomeComponent {
   booksService = inject(BooksService);
 
+  // Contiene errores a propósito  al agregar/eliminar de favoritos
   books = toSignal(this.booksService.getBooks(), { initialValue: [] });
 
   booksToShow = linkedSignal<Book[]>(() => this.books());
