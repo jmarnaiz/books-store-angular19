@@ -4,8 +4,8 @@
   <p>Welcome to the Ngrx Signal Books app!</p>
 
   <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
-    @for(book of booksToShow(); track book.id) {
-    <app-book-card [book]="book" (onFavorite)="favoriteBook($event)" />
+    @for(book of bookStore.books(); track book.id) {
+    <app-book-card [book]="book" />
     }
   </div>
 </div>

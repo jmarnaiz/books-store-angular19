@@ -1,30 +1,19 @@
-import { Component, inject, linkedSignal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, inject } from '@angular/core';
 
 import { BookCardComponent } from '../components/book-card.component';
-import { BooksService } from '../services/books.service';
 import { Book } from '../interfaces/book.interface';
+import { BookStore } from '../services/books.store';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.component.html',
   imports: [BookCardComponent],
+  // providers: [BookStore],
 })
 export default class HomeComponent {
-  booksService = inject(BooksService);
-
-  // Contiene errores a propósito  al agregar/eliminar de favoritos
-  books = toSignal(this.booksService.getBooks(), { initialValue: [] });
-
-  booksToShow = linkedSignal<Book[]>(() => this.books());
+  bookStore = inject(BookStore);
 
   favoriteBook(book: Book) {
-    this.booksToShow.update((books) => {
-      return books.filter((b) => b.id !== book.id);
-    });
-
-    this.booksService.favoritesBooks.update((books) => {
-      return [...books, { ...book, isFavorite: true }];
-    });
+    this.bookStore.addFavorite(book);
   }
 }

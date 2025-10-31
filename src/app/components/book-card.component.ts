@@ -1,5 +1,6 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Book } from '../interfaces/book.interface';
+import { BookStore } from '../services/books.store';
 
 @Component({
   selector: 'app-book-card',
@@ -8,9 +9,9 @@ import { Book } from '../interfaces/book.interface';
 export class BookCardComponent {
   book = input.required<Book>();
 
-  onFavorite = output<Book>();
+  bookStore = inject(BookStore);
 
-  clickButton() {
-    this.onFavorite.emit(this.book());
+  favoriteBook(book: Book) {
+    this.bookStore.addFavorite(book);
   }
 }
